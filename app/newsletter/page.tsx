@@ -10,7 +10,7 @@ type Status = 'checking' | 'locked' | 'loading' | 'open';
 
 const STORAGE_KEY = 'blogSecretWord';
 
-export default function BlogPage() {
+export default function NewsletterPage() {
   const [status, setStatus] = useState<Status>('checking');
   const [word, setWord] = useState('');
   const [message, setMessage] = useState<string | null>(null);
@@ -37,7 +37,6 @@ export default function BlogPage() {
       if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
       const data = await res.json();
-      debugger;
       sessionStorage.setItem(STORAGE_KEY, attempt);
       setCampaigns(data.campaigns ?? []);
       setStatus('open');
@@ -65,11 +64,20 @@ export default function BlogPage() {
 
   return (
     <div className={classes.page}>
-      <p className={classes.eyebrow}>Blog</p>
+      <p className={classes.eyebrow}>Newsletter</p>
       <h1 className={classes.heading}>Newsletter Archive</h1>
       <p className={classes.intro}>
         Read previous newsletters where I share my writing progress, exclusive book content, writing advice and life updates.
       </p>
+
+      {/* Only while locked: anyone who has unlocked the archive already knows the word. */}
+      {status === 'locked' && (
+        <div className={classes.signup}>
+          <h3>Sign up for the newsletter and...</h3>
+          <p>Get the secret word 😉</p>
+          <NewsletterForm />
+        </div>
+      )}
 
       {(status === 'checking' || status === 'loading') && (
         <p className={classes.status}>Loading…</p>
@@ -107,12 +115,6 @@ export default function BlogPage() {
           <div className={classes.noPosts}>There are no posts yet. Come back later</div>
         )
       )}
-{/* 
-      <div className={classes.signup}>
-        <h3>Sign up for the newsletter and...</h3>
-        <p>Get the secret word 😉</p>
-        <NewsletterForm />
-      </div> */}
     </div>
   );
 }

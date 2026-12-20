@@ -40,7 +40,7 @@ export default function Header() {
     switch (srch) {
       case 'books':
         return <MenuBookIcon />;
-      case 'blog':
+      case 'newsletter':
         return <MailIcon />;
       case 'art':
         return <ColorLensIcon />;
@@ -61,7 +61,7 @@ export default function Header() {
       onKeyDown={toggleDrawer(false)}
     >
       <List>
-        {['Books', 'Blog', 'Art', 'About', 'Contact'].map((text) => (
+        {['Books', 'Newsletter', 'Art', 'About', 'Contact'].map((text) => (
           <Link href={`/${text.toLowerCase()}`}
             key={text} className={classes.listItem}>
             <ListItem disablePadding >
