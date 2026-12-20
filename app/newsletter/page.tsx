@@ -70,38 +70,38 @@ export default function NewsletterPage() {
         Read previous newsletters where I share my writing progress, exclusive book content, writing advice and life updates.
       </p>
 
-      {/* Only while locked: anyone who has unlocked the archive already knows the word. */}
-      {status === 'locked' && (
-        <div className={classes.signup}>
-          <h3>Sign up for the newsletter and...</h3>
-          <p>Get the secret word 😉</p>
-          <NewsletterForm />
-        </div>
-      )}
-
       {(status === 'checking' || status === 'loading') && (
         <p className={classes.status}>Loading…</p>
       )}
 
+      {/* Signup only shows while locked: anyone who has unlocked the archive already knows the word. */}
       {status === 'locked' && (
-        <form className={classes.gate} onSubmit={handleSubmit}>
-          <label htmlFor="secret-word" className={classes.gateLabel}>
-            This archive is for those in on the secret. What's the secret word?
-          </label>
-          <input
-            id="secret-word"
-            className={classes.gateInput}
-            type="text"
-            value={word}
-            onChange={(event) => setWord(event.target.value)}
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="Secret word"
-          />
-          <button type="submit" className={classes.gateButton}>Unlock</button>
-          {message && <p className={classes.gateMessage} role="alert">{message}</p>}
-        </form>
+        <div className={classes.lockedRow}>
+          <div className={classes.signup}>
+            <h3>Sign up for the newsletter and...</h3>
+            <p>Get the secret word 😉</p>
+            <NewsletterForm />
+          </div>
+
+          <form className={classes.gate} onSubmit={handleSubmit}>
+            <label htmlFor="secret-word" className={classes.gateLabel}>
+              This archive is for those in on the secret. What's the secret word?
+            </label>
+            <input
+              id="secret-word"
+              className={classes.gateInput}
+              type="text"
+              value={word}
+              onChange={(event) => setWord(event.target.value)}
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder="Secret word"
+            />
+            <button type="submit" className={classes.gateButton}>Unlock</button>
+            {message && <p className={classes.gateMessage} role="alert">{message}</p>}
+          </form>
+        </div>
       )}
 
       {status === 'open' && (

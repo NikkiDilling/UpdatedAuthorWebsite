@@ -38,11 +38,34 @@
     color: var(--text-muted);
 }
 
+// Signup + secret word: side by side on wider screens, stacked on phones (signup first).
+.lockedRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 460px;
+    margin: 0 auto 56px;
+
+    // Both boxes fill their cell; the row handles spacing.
+    > .signup,
+    > .gate {
+        max-width: none;
+        margin: 0;
+    }
+
+    @media (min-width: 820px) {
+        grid-template-columns: 1fr 1fr;
+        max-width: 880px;
+        align-items: stretch;
+    }
+}
+
 // Secret word gate
 .gate {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 16px;
     max-width: 460px;
     margin: 0 auto 56px;
